@@ -62,6 +62,11 @@ version, not what the diff did.
   `canvas-light` is now checked on the darkest / lightest canvas instead of every canvas,
   and a `canvas-*` key named for a non-surface colour (`canvas-border`) is no longer
   tried as a background.
+- `/make-design-system`'s `check-contrast` reads four front-matter shapes it used to get
+  wrong: a quoted component key (`"button-ghost":`) is reported under its own name, an
+  empty colour value fails with `has no value` instead of a traceback, `*-disabled-hover`
+  is exempt like `*-disabled`, and a file indented four spaces is read in full. Keys
+  nested deeper than component properties now print a `warn` rather than vanishing.
 
 ### Known gaps
 
