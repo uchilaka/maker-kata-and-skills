@@ -57,6 +57,11 @@ version, not what the diff did.
   translucent background onto the canvas) before the ratio is taken, so `#00000010` text
   on white now fails at 1.15:1 instead of passing at 21:1. An `rgb()` value a component
   uses is now a one-line `FAIL colors.x is not a hex colour` rather than a traceback.
+- `/make-design-system`'s `check-contrast` warns less when nothing is wrong. A
+  transparent `-on-dark` / `-on-light` component in a file with no `canvas-dark` /
+  `canvas-light` is now checked on the darkest / lightest canvas instead of every canvas,
+  and a `canvas-*` key named for a non-surface colour (`canvas-border`) is no longer
+  tried as a background.
 - `/make-design-system`'s `check-contrast` reads four front-matter shapes it used to get
   wrong: a quoted component key (`"button-ghost":`) is reported under its own name, an
   empty colour value fails with `has no value` instead of a traceback, `*-disabled-hover`
